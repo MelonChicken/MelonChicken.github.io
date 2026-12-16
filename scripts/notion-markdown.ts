@@ -46,6 +46,8 @@ async function renderMediaBlock(block: AnyNotionObject, type: typeof mediaTypes[
 export function normalizeGeneratedMarkdown(markdown: string) {
   return String(markdown || '')
     .replace(/\r\n/g, '\n')
+    // Legacy notes include standalone HTML captions as literal Notion text.
+    .replace(/^&lt;figcaption(?: style="[^"\n]*")?&gt;(.+?)&lt;\/figcaption&gt;$/gm, '*$1*')
     .replace(/\*{4}/g, '')
     .replace(/[ \t]+$/gm, '')
     .replace(/^ +(?=\t)/gm, '')
