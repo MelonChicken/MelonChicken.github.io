@@ -65,7 +65,7 @@ ChatGPT를 활용하다 보면 우리는 같은 질문을 했음에도 다른 �
 
 ![Notion image](/notion-assets/reading-note-non-deterministic-llm/3a114b84a0f280e08940d36b19e43e8c.png)
 
-&lt;figcaption style="text-align:center; font-size:15px; color:#808080;"&gt;Figure 1: Percentage difference between maximum and minimum accuracy in 10 runs per<br />model, for 5 models on 8 tasks with zero-shot and few-shot settings.&lt;/figcaption&gt;
+*Figure 1: Percentage difference between maximum and minimum accuracy in 10 runs per<br />model, for 5 models on 8 tasks with zero-shot and few-shot settings.*
 
 <strong>Figure 1.은 우리가 LLM의 성능 비교를 위해 많이 사용하는 벤치마크들에 관한 실험으로 deterministic을 보장해야하는</strong> 환경 하에서 10번 반복을 통해 실행된 Accuracy의 최대값 최소값의 차이를 보여주고 있습니다. 보면 Task마다 편차는 존재하지만 최소 <strong>2%p</strong>만큼 차이가 나는 모습을 볼 수 있습니다. 이를 통해 우리는 아무리 deterministic한 설정을 하더라도 존재하는 출력물의 non-deterministic에 대해 고민하게 됩니다.
 
@@ -111,11 +111,11 @@ We have two variants of <strong>TAR@N</strong>:
 
 ![Notion image](/notion-assets/reading-note-non-deterministic-llm/3a114b84a0f280118f7fc10a658b8928.png)
 
-&lt;figcaption style="text-align:center; font-size:15px; color:#808080;"&gt;Table 1: Eight tasks from BBH and MMLU with brief descriptions, number of examples, and<br />number of answer options.&lt;/figcaption&gt;
+*Table 1: Eight tasks from BBH and MMLU with brief descriptions, number of examples, and<br />number of answer options.*
 
 ![Notion image](/notion-assets/reading-note-non-deterministic-llm/3a114b84a0f28008bf1de0b8f9be28ba.png)
 
-&lt;figcaption style="text-align:center; font-size:15px; color:#808080;"&gt;Table2: BestAcc, Median Accuracy, WorstAcc on top; TARa@10, TARr@10 on bottom, for the few-hot conditions (3 for BBH, 5 for MMLU, see section5). Results are in terms of percentages.&lt;/figcaption&gt;
+*Table2: BestAcc, Median Accuracy, WorstAcc on top; TARa@10, TARr@10 on bottom, for the few-hot conditions (3 for BBH, 5 for MMLU, see section5). Results are in terms of percentages.*
 
 이 아티클의 실험 결과를 보면 당연하게도 TARa@10은 TARr@10보다 높은 것을 볼 수 있습니다. 그리고 비슷한 정확도를 보이더라도 TAR@10을 통해 답의 일관성을 확인해볼 수 있습니다.
 

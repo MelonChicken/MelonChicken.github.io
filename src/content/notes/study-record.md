@@ -1050,7 +1050,7 @@ UNET은 3부분으로 나누어 볼 수 있습니다.
 
 ### <strong>Skip Architecture</strong>
 
-![Notion image](/notion-assets/study-record/3b014b84a0f280cb8f50c7e50f42ad52.jpg)
+![Notion image](https://static.wikidocs.net/images/page/142643/UNET-NETWORK.JPG)
 
 U-Net에서도 FCN과 비슷하게 Skip Architecture를 활용하였습니다.
 
