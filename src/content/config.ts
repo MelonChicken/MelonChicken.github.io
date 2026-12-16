@@ -34,6 +34,10 @@ const projects = defineCollection({
     featured: z.boolean().default(false),     // Home shows featured projects
     summary: z.string().optional(),
     problem: z.string().optional(),
+  }).transform((project) => {
+    // Keep the site's archive placement independent of Notion's internal status.
+    if (project.slug !== 'architag-ai') return project;
+    return { ...project, status: 'archived' as const, group: 'archived' as const, featured: false, tracks: [] };
   }),
 });
 
