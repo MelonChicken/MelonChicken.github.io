@@ -75,7 +75,7 @@ See documentation for Memory Management (<https://pytorch.org/docs/stable/notes/
 
 ![Notion image](/notion-assets/computer-vision-deeplabcut-practice/39c14b84a0f280b1abf3e57ddcaae787.gif)
 
-&lt;figcaption style="text-align:center; font-size:15px; color:#808080;"&gt;Pexels에서 Pixabay님의 동영상:[https://www.pexels.com/ko-kr/video/855081/](https://www.pexels.com/ko-kr/video/855081/)&lt;/figcaption&gt;
+*Pexels에서 Pixabay님의 동영상:[https://www.pexels.com/ko-kr/video/855081/](https://www.pexels.com/ko-kr/video/855081/)*
 
 <strong>모델 설정:</strong>
 
@@ -119,13 +119,13 @@ pcutoff = 0.15 #@param {type:"slider", min:0, max:1, step:0.05}
 
 ![Notion image](/notion-assets/computer-vision-deeplabcut-practice/39c14b84a0f2805aa335d879852dfa39.gif)
 
-&lt;figcaption style="text-align:center; font-size:15px; color:#808080;"&gt;squirrel&#95;superanimal&#95;quadruped&#95;hrnet&#95;w32&#95;fasterrcnn&#95;mobilenet&#95;v3&#95;large&#95;fpn&#95;&#95;labeled&#95;before&#95;adapt&lt;/figcaption&gt;
+*squirrel&#95;superanimal&#95;quadruped&#95;hrnet&#95;w32&#95;fasterrcnn&#95;mobilenet&#95;v3&#95;large&#95;fpn&#95;&#95;labeled&#95;before&#95;adapt*
 
 ---
 
 ![Notion image](/notion-assets/computer-vision-deeplabcut-practice/39c14b84a0f280278f8cebee525616f9.gif)
 
-&lt;figcaption style="text-align:center; font-size:15px; color:#808080;"&gt;squirrel&#95;superanimal&#95;quadruped&#95;rtmpose&#95;s&#95;fasterrcnn&#95;mobilenet&#95;v3&#95;large&#95;fpn&#95;&#95;labeled&#95;before&#95;adapt&lt;/figcaption&gt;
+*squirrel&#95;superanimal&#95;quadruped&#95;rtmpose&#95;s&#95;fasterrcnn&#95;mobilenet&#95;v3&#95;large&#95;fpn&#95;&#95;labeled&#95;before&#95;adapt*
 
 > 점수표와는 다르게 실제로는 다람쥐라는 객체를 어느정도 인식하고 대략적인 동물의 구조적 특징에 대해 학습하는 것 "처럼" 보인다.
 
@@ -234,7 +234,7 @@ deeplabcut.video_inference_superanimal(
 
 ![Notion image](/notion-assets/computer-vision-deeplabcut-practice/39c14b84a0f280849e94f997b1447afe.gif)
 
-&lt;figcaption style="text-align:center; font-size:15px; color:#808080;"&gt;squirrel&#95;superanimal&#95;quadruped&#95;snapshot-hrnet&#95;w32-002&#95;snapshot-fasterrcnn&#95;mobilenet&#95;v3&#95;large&#95;fpn-002&#95;&#95;labeled&#95;after&#95;adapt&lt;/figcaption&gt;
+*squirrel&#95;superanimal&#95;quadruped&#95;snapshot-hrnet&#95;w32-002&#95;snapshot-fasterrcnn&#95;mobilenet&#95;v3&#95;large&#95;fpn-002&#95;&#95;labeled&#95;after&#95;adapt*
 
 > 기존에 빨간 테두리 박스로 표시되던 객체 검출은 VRAM의 사용을 줄이기 위해 제외하였습니다.
 

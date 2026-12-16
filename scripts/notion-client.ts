@@ -1,6 +1,7 @@
 import { Client } from '@notionhq/client';
 import fs from 'node:fs';
 import path from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 export type AnyNotionObject = Record<string, any>;
 export type NotionApiMode = 'database' | 'data-source';
@@ -60,9 +61,27 @@ export const notionMode = getNotionMode();
 export const notionVersion = process.env.NOTION_VERSION
   || (notionMode === 'database' ? LEGACY_NOTION_VERSION : DATA_SOURCE_NOTION_VERSION);
 
+// The SDK and data-source requests share one integration's rate limit.
+let nextRequestAt = 0;
+async function notionFetch(url: string, init?: RequestInit): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    while (Date.now() < nextRequestAt) await sleep(nextRequestAt - Date.now());
+    nextRequestAt = Date.now() + 350;
+    const response = await fetch(url, init);
+    if (response.status !== 429 || attempt >= 5) return response;
+
+    const retryAfter = Number(response.headers.get('retry-after'));
+    const seconds = Math.max(2 ** attempt, Number.isFinite(retryAfter) ? retryAfter : 0);
+    nextRequestAt = Math.max(nextRequestAt, Date.now() + seconds * 1000);
+    await response.body?.cancel();
+    console.warn(`[notion] Rate limited. Retrying in ${seconds}s.`);
+  }
+}
+
 export const notion = new Client({
   auth: token,
   notionVersion,
+  fetch: notionFetch,
 });
 
 export function getDiagnostics(): NotionDiagnostics {
@@ -270,7 +289,7 @@ function getPublishFilter(database: AnyNotionObject) {
 async function notionRequest(endpoint: string, options: { method: 'GET' | 'POST'; body?: AnyNotionObject }) {
   let response: Response;
   try {
-    response = await fetch(`https://api.notion.com/v1${endpoint}`, {
+    response = await notionFetch(`https://api.notion.com/v1${endpoint}`, {
       method: options.method,
       headers: {
         Authorization: `Bearer ${token}`,

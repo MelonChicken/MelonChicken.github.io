@@ -5,6 +5,8 @@ generated: true
 status: "completed"
 domain: 
   - "Image Segmentation"
+relatedNotes: 
+  - "reading-note-segment-anything"
 summary: "SAM 2는 SAM의 promptable segmentation을 비디오로 확장해 임의 프레임의 point·box·mask prompt를 전체 영상의 masklet으로 전파하고 추가 prompt로 수정할 수 있게 한 통합 모델이다. Hiera feature와 예측 mask를 memory로 저장해 이후 프레임에 attention으로 활용하며, SAM 1과 유사한 model-in-the-loop data engine으로 SA-V를 구축했다."
 type: "paper-review"
 researchFields: 
@@ -107,7 +109,7 @@ SAM에서 promptable image segmentation task를 소개했는데 이건 관심 �
 
 - SAM efficiency 개선
 
-- mdeical imaging remote sensing, motion segmentation, camouflaged object dectection과 같은 분야 적용
+- medical imaging remote sensing, motion segmentation, camouflaged object dectection과 같은 분야 적용
 
 | 연구                                              | 도입 개념                                                                                     | 의의                                                                                                                                                                 |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -257,7 +259,7 @@ Memory bank 자체는 RNN이나 별도의 Transformer backbone이 아니라, 과
 >
 > ![Notion image](/notion-assets/reading-note-sam-2-segment-anything-in-images-and-videos/3f814b84a0f2801a9236ec81a52b5fa7.png)
 >
-> 그럼 이 텐서는 어디서 왔을까 아래 코드는 SAM2&#95;base 코드인데 새롭게 memory를 encode하는 과정을 보면 maskmem&#95;out이라는 것으로 feature를 불러오고 새롭게 ㅈ
+> 그럼 이 텐서는 어디서 왔을까 아래 코드는 SAM2&#95;base 코드인데 새롭게 memory를 encode하는 과정을 보면 maskmem&#95;out이라는 것으로 feature를 불러옴
 >
 > ![Notion image](/notion-assets/reading-note-sam-2-segment-anything-in-images-and-videos/3f814b84a0f2805c9e8fda0bf9a76ca9.png)
 >

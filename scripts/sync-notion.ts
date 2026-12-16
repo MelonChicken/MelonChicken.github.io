@@ -35,12 +35,15 @@ async function syncTarget(target: SyncTarget) {
   let written = 0;
   let skipped = 0;
   const syncedSlugs = new Set<string>();
+  const publishedNotes = target.key === 'notes' && !requestedPageId
+    ? new Map<string, string>(pages.map((page) => [page.id, getPageSlug(page)] as const))
+    : undefined;
 
   for (const page of pages) {
     const pageSlug = getPageSlug(page);
     if (requestedSlug && pageSlug !== requestedSlug) continue;
 
-    const { slug, mdx } = await pageToMdx(page, target.key);
+    const { slug, mdx } = await pageToMdx(page, target.key, publishedNotes);
     syncedSlugs.add(slug);
     const outputPath = path.join(process.cwd(), target.outputDir, `${slug}.md`);
     const result = await writeGeneratedFile(outputPath, mdx);

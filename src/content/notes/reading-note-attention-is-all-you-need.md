@@ -57,7 +57,7 @@ notion: "https://app.notion.com/p/Reading-Note-Attention-Is-All-You-Need-3ab14b8
 
 > The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder.
 
-이 논문이 나올때쯤, sequence transduction model에서 지배적이었던 구조는Encoder-Decoder의 복잡한 RNN 방식이나 CNN방식 이었음
+이 논문이 나올때쯤, sequence transduction model에서 지배적이었던 구조는 Encoder-Decoder의 복잡한 RNN 방식이나 CNN방식 이었음
 
 - Sequence Transduction이란 한 시퀀스를 다른 시퀀스로 변환하는 작업
 
@@ -520,7 +520,7 @@ Multi-Head Attention <br />= 여러 개의 Scaled Dot-Product Attention을 병�
 
 논문에 따르면, attention function으로 많이 사용되는 함수는 additive attention과 dot-product (또는 multiplicative) attention이다.
 
-- additive attention의 경우 feed forward network와 단일 은닉층을 활용해서 compatibility function을 계산하는데, 둘은 이론적인 복잡성 면에서는 비슷하지만 내적 방식의 경우 실제 구현에서는 훨ㅆ니 더 빠르고 공간복잡성에서 효율성을 보여준다고 한다.
+- additive attention의 경우 feed forward network와 단일 은닉층을 활용해서 compatibility function을 계산하는데, 둘은 이론적인 복잡성 면에서는 비슷하지만 내적 방식의 경우 실제 구현에서는 훨씬 더 빠르고 공간복잡성에서 효율성을 보여준다고 한다.
 
   → 최적화된 배열 연산 코드로 구현가능하기 때문
 

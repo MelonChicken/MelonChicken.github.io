@@ -6,6 +6,8 @@ status: "completed"
 domain: 
   - "Image Segmentation"
   - "Foundation Model"
+relatedNotes: 
+  - "reading-note-sam-2-segment-anything-in-images-and-videos"
 summary: "SAM은 promptable segmentation, 대규모 supervised data engine, 범용 prompt interface를 통해 segmentation을 foundation-model paradigm으로 확장하려 했으며, 최고 수준의 domain-specific accuracy보다는 generalization과 composability를 우선한 모델이다."
 type: "paper-review"
 researchFields: 
@@ -489,7 +491,7 @@ Source: Original Document
 
 5.2.5. Zero-shot Text-to-Mask
 
-![Notion image](https://prod-files-secure.s3.us-west-2.amazonaws.com/5cb976cf-b403-4dc0-9558-e19b6df74cee/b8af434a-6e3a-48a9-bba6-3fb8edf3f181/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4667LKRETMN%2F20261013%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261013T134834Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENb%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIQCtPKX5CPmSTJb42M8JVmP8R%2BWzRn3gb3pe9%2BtKztCaXQIgYzz9KaWG19gENjLPfRkShuzBhHk2Mose732ogvLFbTEqiAQInv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDLY0N9YJbD%2BxcXWj1SrcA7IAB42%2FNVxz%2F%2BO5GQmVaALM1uLQX46ANNyyXvxyCrpqlMMYz0O8n5Q2N%2FYVnoJPoxLTlYx5TdHUrTaIssZTDSwUX%2FkpPWFTyKSAw7jUWeiBb%2F%2ByV95rLxwEkj4wWCUXPxlsDmAkBVw%2BXJvYs6O%2Fj9nxYQE2g%2BSfJOwi7ZoccX5PPsWzy92dVL5i0n03nlAqcgyFI3QMB4dBULUbJh0evIB63SWOUWtbj5AVvpLQwOfB2EVm6JqbxFlCMCXTjUA8VX60ldnLGeRIxe5qGPEPA2g4Fp0%2FF67dVH5%2BmstCz9193xhKEqmHL8P7YvCx7sfQShdOKMQx8Inv0PmGHJtb1lO%2FELfCQgXj2z3m%2BVSjVZ2RLcEripn1qcEmfClhP3Cbjt8SLClqkjaM6MRN4xIRT2z3gfKM%2BVhZv2QVj0XcFFxE9RPOnQxR46TT46qKP1Ad1DsmyB9wTUwWOKv6VH9Rns9%2BumKwwJQ3gI3pwz36iJfS7m5VkizuR3cFTBA9i1Q5RRkbrYZYaY29jVt%2FH7%2FHsRlCZ90qOWG0Sty1qMKXMiQFfN3WkaWXjyDwzwz5F4Rj20Ebk3koAlx97e7pLp2D6rXkslTdElFaBPelagTs7KZdM7CbO0v%2FLP4KUlSyMO7luNYGOqUBIPR8FArtTxgnQBQXVqSNG4A2kO6Zp715CyaNXN1HcHj5RkIKtcHhXEfC55JcFWZyUIPpIcO%2BDbSNDKapqyrti8yWyTIz0eWXBe1Hjk6SJ5MD2Dj0T%2B5XzYpKfu7DqTZq%2F9nT%2FTwTas3DdwSktj2DSwN8seRGd75fdK7xqtgvrSHdxWL7MxeZjedJmguCrXctGeSDznTZXW6zlr5Hj255Kj%2BFMFwz&X-Amz-Signature=cf218d1453409d8f483afcaade908af8214c5e2655d6b29527ad3553d479c4c0&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject)
+![Notion image](/notion-assets/reading-note-segment-anything/3f114b84a0f280b5960cc49cfd2e6dff.png)
 
 Source: Original Document
 
