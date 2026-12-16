@@ -37,10 +37,10 @@ const fallbackProjectTracks: Record<string, string[]> = {
   'wildlifevision-baseline-scikit-learn': ['animal-pose-estimation'],
 };
 
-export async function pageToMdx(page: AnyNotionObject, target: SyncTargetKey) {
+export async function pageToMdx(page: AnyNotionObject, target: SyncTargetKey, publishedNotes?: ReadonlyMap<string, string>) {
   const title = getTitle(page.properties);
   const slug = getPageSlug(page, title);
-  const frontmatter = await buildFrontmatter(page, target, title, slug);
+  const frontmatter = await buildFrontmatter(page, target, title, slug, publishedNotes);
   const body = await blocksToMdx(page.id, slug);
 
   return {
@@ -92,9 +92,9 @@ export async function blocksToMdx(blockId: string, slug: string): Promise<string
   return notionPageToMarkdown(blockId, slug);
 }
 
-async function buildFrontmatter(page: AnyNotionObject, target: SyncTargetKey, title: string, slug: string): Promise<Frontmatter> {
+async function buildFrontmatter(page: AnyNotionObject, target: SyncTargetKey, title: string, slug: string, publishedNotes?: ReadonlyMap<string, string>): Promise<Frontmatter> {
   const properties = page.properties || {};
-  const relatedNotes = await getPropertyReferenceSlugs(properties, ['Related Notes', 'Related Note']);
+  const relatedNotes = await getPropertyReferenceSlugs(properties, ['Related Notes', 'Related Note'], publishedNotes);
   const domain = getPropertyList(properties, ['Domain', 'Domains', 'Tags']);
   const tags = getPropertyList(properties, ['Tags']);
   const summary = getPropertyText(properties, ['Summary', 'Description', 'Problem', 'One-liner', '문제-해결 one-liner']);
@@ -133,7 +133,7 @@ async function buildFrontmatter(page: AnyNotionObject, target: SyncTargetKey, ti
 
   if (target === 'notes') {
     const relatedProject = await getPropertyReferenceSlugs(properties, ['Related Project', 'Project']);
-    const sourceNotes = await getPropertyReferenceSlugs(properties, ['Source Notes', 'Source Note']);
+    const sourceNotes = await getPropertyReferenceSlugs(properties, ['Source Notes', 'Source Note'], publishedNotes);
 
     return {
       ...common,
@@ -211,9 +211,12 @@ function getPropertyList(properties: AnyNotionObject, names: string[]) {
   return splitList(getPropertyText(properties, names));
 }
 
-async function getPropertyReferenceSlugs(properties: AnyNotionObject, names: string[]) {
+async function getPropertyReferenceSlugs(properties: AnyNotionObject, names: string[], publishedNotes?: ReadonlyMap<string, string>) {
   const property = getProperty(properties, names);
   if (!property || property.type !== 'relation') return getPropertyList(properties, names);
+  if (publishedNotes) {
+    return (property.relation || []).flatMap((ref: AnyNotionObject) => publishedNotes.get(ref.id) ?? []);
+  }
 
   const slugs = await Promise.all((property.relation || []).map(async (reference: AnyNotionObject) => {
     const page = await retrievePage(reference.id);
