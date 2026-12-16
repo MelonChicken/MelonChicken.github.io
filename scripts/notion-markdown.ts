@@ -29,8 +29,10 @@ async function renderMediaBlock(block: AnyNotionObject, type: typeof mediaTypes[
   if (!sourceUrl) return '';
 
   const caption = (value.caption || []).map((item: AnyNotionObject) => item.plain_text || '').join('').trim();
-  const asset = await downloadNotionAsset(sourceUrl, slug, block.id || `${type}-asset`);
-  const href = asset.src;
+  // External video embeds are player pages, not downloadable media files.
+  const href = type === 'video' && value.type === 'external'
+    ? sourceUrl
+    : (await downloadNotionAsset(sourceUrl, slug, block.id || `${type}-asset`)).src;
   if (!href) return `> ${escapeMarkdownText(caption || `${type} asset could not be downloaded.`)}`;
 
   if (type === 'image') {

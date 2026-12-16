@@ -30,7 +30,7 @@ notion: "https://app.notion.com/p/AI-BMOD-1-39c14b84a0f280cc95c9c40f2ad262d9"
 
 > 시작은 유튜브 영상 하나였습니다.
 
-[Open video](/notion-assets/ai-bmod-1/39c14b84a0f2803ba8f2d3e1a0f33c53.bin)
+[Open video](https://www.youtube.com/embed/l5ggH-YhuAw?si=X__93UgYbGowtPGn)
 
 [BMO local agent를 라즈베리파이로 구현하는 영상](https://www.youtube.com/watch?v=l5ggH-YhuAw)을 보고, <em>"이거 재밌겠다"</em> 싶어서 그 뒤에는 매일 당근마켓에서 중고 라즈베리파이를 찾아보다 결국 구매까지 해버렸습니다.
 
